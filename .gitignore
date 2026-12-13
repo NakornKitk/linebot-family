@@ -1,0 +1,21 @@
+# Environment variables (never commit secrets)
+.env
+
+# Runtime state and logs
+data/
+*.log
+
+# Build artifacts
+*.exe
+*.bin
+/bin/
+/dist/
+
+# IDE
+.vscode/
+.idea/
+
+
+
+CODE_EXPLANATION.md
+weather-alert-bot-project-plan.md
