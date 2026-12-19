@@ -19,8 +19,11 @@ line-bot/
 │   │   └── scheduler.go     # ตัวตั้งเวลาส่งรายงานวันละครั้ง + ป้องกันส่งซ้ำ
 │   └── webhook/
 │       └── handler.go       # Gin Handler รับ LINE Webhook + ตรวจ Signature + อ่าน Group ID
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
 ├── go.mod
 └── README.md
 ```
@@ -72,3 +75,34 @@ line-bot/
 ```powershell
 go test ./...
 ```
+
+## การ Deploy บนเครื่อง Ubuntu ด้วย Docker
+
+### 1. ตั้งค่าครั้งแรกบนเครื่อง Ubuntu
+1. ดึงโค้ดลงเครื่อง Ubuntu:
+   ```bash
+   git clone https://github.com/NakornKitk/linebot-family.git
+   cd linebot-family
+   ```
+2. สร้างโฟลเดอร์ `data` และไฟล์ `.env`:
+   ```bash
+   mkdir -p data
+   cp .env.example .env
+   nano .env
+   ```
+   *(กรอกค่าจริงให้ครบ ได้แก่ `IQAIR_API_KEY`, `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_CHANNEL_SECRET`, `LINE_GROUP_ID`)*
+3. Build และสั่งรัน Container:
+   ```bash
+   docker compose up -d
+   docker compose logs -f
+   ```
+   *(หากต้องการทดสอบส่งทันที 1 ครั้ง: `docker compose exec weather-alert-bot /app/weather-alert-bot -run-once -force`)*
+
+### 2. อัปเดตโค้ดในอนาคต
+1. บนเครื่องพัฒนา: `git push origin main`
+2. บนเครื่อง Ubuntu:
+   ```bash
+   cd ~/linebot-family
+   git pull
+   docker compose up -d --build
+   ```

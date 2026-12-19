@@ -1,0 +1,13 @@
+services:
+  weather-alert-bot:
+    build: .
+    container_name: weather-alert-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - GIN_MODE=release
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8080:8080"
